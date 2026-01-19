@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Manager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .income-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .income-section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            padding: 8px 15px;
+            font-size: 0.9em;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .expense-form {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .expense-form h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .form-row input {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        .form-row input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .expense-list {
+            margin-bottom: 30px;
+        }
+
+        .expense-list h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .expense-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .expense-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .expense-info {
+            flex: 1;
+        }
+
+        .expense-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .expense-amount {
+            color: #dc3545;
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-right: 15px;
+        }
+
+        .summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .summary-item h3 {
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .summary-item p {
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999; 
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .summary {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .expense-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💰 Monthly Expense Manager</h1>
+            <p>Track your income, expenses, and savings</p>
+        </div>
+
+        <div class="content">
+            <div class="income-section">
+                <h2>Monthly Income</h2>
+                <div class="input-group">
+                    <label>₹</label>
+                    <input type="number" id="incomeInput" placeholder="Enter your monthly income" min="0">
+                    <button class="btn btn-primary" onclick="setIncome()">Set Income</button>
+                </div>
+            </div>
+
+            <div class="expense-form">
+                <h2>Add Expense</h2>
+                <div class="form-row">
+                    <input type="text" id="expenseName" placeholder="Expense description (e.g., Groceries, Rent)">
+                    <input type="number" id="expenseAmount" placeholder="Amount" min="0">
+                </div>
+                <button class="btn btn-success" onclick="addExpense()">Add Expense</button>
+            </div>
+
+            <div class="expense-list">
+                <h2>Expense List</h2>
+                <div id="expenseContainer"></div>
+            </div>
+
+            <div class="summary">
+                <div class="summary-item">
+                    <h3>INCOME</h3>
+                    <p>₹<span id="totalIncome">0</span></p>
+                </div>
+                <div class="summary-item">
+                    <h3>EXPENSES</h3>
+                    <p>₹<span id="totalExpenses">0</span></p>
+                </div>
+                <div class="summary-item">
+                    <h3>SAVINGS</h3>
+                    <p>₹<span id="totalSavings">0</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let income = 0;
+        let expenses = [];
+
+        function setIncome() {
+            const incomeValue = document.getElementById('incomeInput').value;
+            
+            if (incomeValue && incomeValue > 0) {
+                income = parseFloat(incomeValue);
+                updateSummary();
+                alert('Income set successfully!');
+            } else {
+                alert('Please enter a valid income amount');
+            }
+        }
+
+        function addExpense() {
+            const name = document.getElementById('expenseName').value.trim();
+            const amount = document.getElementById('expenseAmount').value;
+
+            if (!name) {
+                alert('Please enter expense description');
+                return;
+            }
+
+            if (!amount || amount <= 0) {
+                alert('Please enter a valid amount');
+                return;
+            }
+
+            expenses.push({
+                id: Date.now(),
+                name: name,
+                amount: parseFloat(amount)
+            });
+
+            document.getElementById('expenseName').value = '';
+            document.getElementById('expenseAmount').value = '';
+
+            renderExpenses();
+            updateSummary();
+        }
+
+        function deleteExpense(id) {
+            expenses = expenses.filter(exp => exp.id !== id);
+            renderExpenses();
+            updateSummary();
+        }
+
+        function renderExpenses() {
+            const container = document.getElementById('expenseContainer');
+            
+            if (expenses.length == 0) {
+                container.innerHTML = '<div class="empty-state">No expenses added yet. Add your first expense above!</div>';
+                return;
+            }
+
+            container.innerHTML = expenses.map(exp => `
+                <div class="expense-item">
+                    <div class="expense-info">
+                        <div class="expense-name">${exp.name}</div>
+                    </div>
+                    <span class="expense-amount">₹${exp.amount.toFixed(2)}</span>
+                    <button class="btn btn-danger" onclick="deleteExpense(${exp.id})">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        function updateSummary() {
+            const totalExpenses = expenses.reduce((sum, exp) => sum + exp.amount, 0);
+            const savings = income - totalExpenses;
+
+            document.getElementById('totalIncome').textContent = income.toFixed(2);
+            document.getElementById('totalExpenses').textContent = totalExpenses.toFixed(2);
+            document.getElementById('totalSavings').textContent = savings.toFixed(2);
+        }
+
+        // Initialize
+        renderExpenses();
+    </script>
+</body>
+</html>
